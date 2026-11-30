@@ -16,9 +16,11 @@
 
 ## 使い方は3通り
 
-### 1. Misskeyユーザーとして使う（いちばん簡単）
+Claude・GPT（Codex / ChatGPT）・Meta Muse・Misskey Bot それぞれへの導入手順は [docs/setup-guide.md](./docs/setup-guide.md) にまとめています。
 
-ホストされているBotアカウントに**メンションを送る**か、**Misskeyの一対一メッセージ（Chat）を送る**だけです。アカウント登録やAPIキーは不要です。
+### 1. ホスト済みのMisskey Botを使う
+
+本リポジトリのMisskey Botの公開運用は2026年11月に終了しました。以下は、別途ホストされたBotを使う場合の手順です。Botアカウントに**メンションを送る**か、**Misskeyの一対一メッセージ（Chat）を送る**と会話できます。
 
 - 「今日は気分が沈んでて……」のように話しかけると、「100(モモ)」として返信します。
 - 日次チェックイン（気分・睡眠・エネルギー・創作進捗）と服薬記録（朝・日中・食後・夜の服用有無、頓服の回数）は、雑談の中で触れただけでも構造化データとして自動で保存されます（保存した際は必ずその旨を伝えます）。思考記録・行動活性化・感謝日記は「この思考記録を保存して」のように**明示的に頼んだ場合のみ**保存されます。
@@ -100,7 +102,7 @@ npm run sync:pull-remote # Bot→Claude のみ（VM上のbot-digest.mdをロー�
 
 - Bot本体（`npm run dev` / `npm start`）とdev-cli（`npm run dev:cli`）では同期が自動で走るため、通常は手動実行は不要です（dev-cli内では `/sync` でも実行可能）。
 - **服薬の逆マージ**: `sync:import` は、`BOT_OWNER_USER_ID` 設定時にセッション記録の「## 服薬」セクションを読み取り、**チェック済み（`[x]`）のスロットと発作時⚡の記述だけ**をBotの服薬記録（`medication_logs`）へ上書きします（Claude/Health Sheet側の記録を正とする運用）。未チェック（`[ ]`）や記載のないスロットはテンプレートの置き場の可能性があるため一切触れず、Misskeyで直接報告した記録やダイジェストの「記録の抜け」検知はそのまま活きます。
-- Claude Desktop側は追加操作不要です。セッション開始時に `logs/bot-digest.md`（存在する場合）を読む運用が `CLAUDE.md` に組み込まれています。ただし本番Bot運用時は下記の注意を参照してください。
+- 本番の連携ブリッジは2026年11月に停止しました。現在のセッション開始時の運用は [AGENTS.md](./AGENTS.md#claude連携ブリッジmisskey-bot--claude) を参照してください。
 
 ### 本番VM運用時の注意（`npm run sync:remote`）
 
@@ -174,7 +176,9 @@ Botを自分以外のユーザーにも開放する場合は、`.env` の `BOT_O
 ## 構成
 
 - [`AGENTS.md`](./AGENTS.md) — 全エージェント共通の設定（SSOT）
-- [`CLAUDE.md`](./CLAUDE.md) / [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) — 各ツール向けの薄い設定書
+- [`CLAUDE.md`](./CLAUDE.md) / [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) / [`GPT.md`](./GPT.md) — 各ツール向けの薄い設定書
+- [`.muse/`](./.muse/README.md) — Meta Muse用の人格ファイル（`SOUL.md`から生成）
+- [`docs/setup-guide.md`](./docs/setup-guide.md) — 各ツールへの導入手順
 - [`.roleplay-datas/roleplay-prompt.md`](./.roleplay-datas/roleplay-prompt.md) — 「100(モモ)」のロールプレイ正本
 - [`.cbt-datas/`](./.cbt-datas/) — CBTセルフケア機能の共通コンテンツ（チャットのみで利用可能）
 - [`logs/`](./logs/) — 生活管理・CBTセッションの記録＋連携ブリッジの共有ハブ（任意、git管理外）
@@ -252,7 +256,7 @@ VS Code ＋ AIエージェント（Claude Desktop / Claude Code / GitHub Copilot
 - **機微情報の境界線** — 何をgit管理下に置き、何を置かないか。記録の「形式」と「中身」を分離する方針
 - **安全機能の要件** — 危機検知を会話より優先させる設計と、その文面
 - **テストを書く範囲と、AI生成コードを通す基準**
-- **AIエージェント自体の運用設計** — [`AGENTS.md`](./AGENTS.md)をSSOT（Single Source of Truth）とし、[`CLAUDE.md`](./CLAUDE.md)・[`.github/copilot-instructions.md`](./.github/copilot-instructions.md)を薄い入口として派生させる構成。同じ指示を複数ファイルに複製せず、エージェントを問わず同じ設計で動かすための仕組み
+- **AIエージェント自体の運用設計** — [`AGENTS.md`](./AGENTS.md)をSSOT（Single Source of Truth）とし、[`CLAUDE.md`](./CLAUDE.md)・[`.github/copilot-instructions.md`](./.github/copilot-instructions.md)・[`GPT.md`](./GPT.md)・[`.muse/`](./.muse/README.md)を薄い入口として派生させる構成。同じ指示を複数ファイルに複製せず、エージェントを問わず同じ設計で動かすための仕組み
 
 ### MCP（Model Context Protocol）連携
 
