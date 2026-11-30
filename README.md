@@ -16,6 +16,8 @@
 
 ## 使い方は3通り
 
+Claude・GPT（Codex / ChatGPT）・Meta Muse・Misskey Bot それぞれへの導入手順は [docs/setup-guide.md](./docs/setup-guide.md) にまとめています。
+
 ### 1. Misskeyユーザーとして使う（いちばん簡単）
 
 ホストされているBotアカウントに**メンションを送る**か、**Misskeyの一対一メッセージ（Chat）を送る**だけです。アカウント登録やAPIキーは不要です。
@@ -176,6 +178,7 @@ Botを自分以外のユーザーにも開放する場合は、`.env` の `BOT_O
 - [`AGENTS.md`](./AGENTS.md) — 全エージェント共通の設定（SSOT）
 - [`CLAUDE.md`](./CLAUDE.md) / [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) / [`GPT.md`](./GPT.md) — 各ツール向けの薄い設定書
 - [`.muse/`](./.muse/README.md) — Meta Muse用の人格ファイル（`SOUL.md`から生成）
+- [`docs/setup-guide.md`](./docs/setup-guide.md) — 各ツールへの導入手順
 - [`.roleplay-datas/roleplay-prompt.md`](./.roleplay-datas/roleplay-prompt.md) — 「100(モモ)」のロールプレイ正本
 - [`.cbt-datas/`](./.cbt-datas/) — CBTセルフケア機能の共通コンテンツ（チャットのみで利用可能）
 - [`logs/`](./logs/) — 生活管理・CBTセッションの記録＋連携ブリッジの共有ハブ（任意、git管理外）

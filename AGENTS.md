@@ -129,6 +129,7 @@ GPT.md                       # GPT系（Codex / ChatGPT）向け薄い設定書
   addendum.md                # Muse固有の追記（生成元）
 docs/
   gpt-project-instructions.md # ChatGPTプロジェクト／カスタムGPTの貼り付け用指示
+  setup-guide.md             # 人間向け: Claude・GPT・Muse・Misskey Botへの導入手順
 README.md                    # 人間向けの概要説明
 src/                          # Misskey AI Bot（コア機能版、Claude API駆動）のTypeScript実装
 package.json                  # Node.jsプロジェクト定義
