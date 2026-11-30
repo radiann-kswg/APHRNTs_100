@@ -174,7 +174,8 @@ Botを自分以外のユーザーにも開放する場合は、`.env` の `BOT_O
 ## 構成
 
 - [`AGENTS.md`](./AGENTS.md) — 全エージェント共通の設定（SSOT）
-- [`CLAUDE.md`](./CLAUDE.md) / [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) — 各ツール向けの薄い設定書
+- [`CLAUDE.md`](./CLAUDE.md) / [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) / [`GPT.md`](./GPT.md) — 各ツール向けの薄い設定書
+- [`.muse/`](./.muse/README.md) — Meta Muse用の人格ファイル（`SOUL.md`から生成）
 - [`.roleplay-datas/roleplay-prompt.md`](./.roleplay-datas/roleplay-prompt.md) — 「100(モモ)」のロールプレイ正本
 - [`.cbt-datas/`](./.cbt-datas/) — CBTセルフケア機能の共通コンテンツ（チャットのみで利用可能）
 - [`logs/`](./logs/) — 生活管理・CBTセッションの記録＋連携ブリッジの共有ハブ（任意、git管理外）
@@ -252,7 +253,7 @@ VS Code ＋ AIエージェント（Claude Desktop / Claude Code / GitHub Copilot
 - **機微情報の境界線** — 何をgit管理下に置き、何を置かないか。記録の「形式」と「中身」を分離する方針
 - **安全機能の要件** — 危機検知を会話より優先させる設計と、その文面
 - **テストを書く範囲と、AI生成コードを通す基準**
-- **AIエージェント自体の運用設計** — [`AGENTS.md`](./AGENTS.md)をSSOT（Single Source of Truth）とし、[`CLAUDE.md`](./CLAUDE.md)・[`.github/copilot-instructions.md`](./.github/copilot-instructions.md)を薄い入口として派生させる構成。同じ指示を複数ファイルに複製せず、エージェントを問わず同じ設計で動かすための仕組み
+- **AIエージェント自体の運用設計** — [`AGENTS.md`](./AGENTS.md)をSSOT（Single Source of Truth）とし、[`CLAUDE.md`](./CLAUDE.md)・[`.github/copilot-instructions.md`](./.github/copilot-instructions.md)・[`GPT.md`](./GPT.md)・[`.muse/`](./.muse/README.md)を薄い入口として派生させる構成。同じ指示を複数ファイルに複製せず、エージェントを問わず同じ設計で動かすための仕組み
 
 ### MCP（Model Context Protocol）連携
 

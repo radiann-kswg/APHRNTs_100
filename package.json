@@ -18,6 +18,7 @@
     "sync:remote": "tsx src/bridge/cli.ts sync-remote",
     "export:pdf": "node scripts/export-logs-pdf.mjs",
     "export:weekly-pdf": "node scripts/export-weekly-pdf.mjs",
+    "build:muse-soul": "node scripts/build-muse-soul.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
