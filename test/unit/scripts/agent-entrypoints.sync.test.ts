@@ -26,6 +26,14 @@ function extractPasteBlock(markdown: string): string {
   return match[1];
 }
 
+function defaultHotlineNumbers(markdown: string): Set<string> {
+  // 既定の案内を構成する入れ子の箇条書きだけを調べる。オフ時の緊急連絡先は含めない。
+  const numbers = markdown.split("\n")
+    .filter((line) => /^ {2,}- /.test(line))
+    .flatMap((line) => line.match(/\b(?:\d{2,4}-\d{1,4}-\d{3,4}|119|110)\b/g) ?? []);
+  return new Set(numbers);
+}
+
 describe("agent entrypoints stay in sync with AGENTS.md (SSOT)", () => {
   const agentsMd = read("AGENTS.md");
 
@@ -39,12 +47,11 @@ describe("agent entrypoints stay in sync with AGENTS.md (SSOT)", () => {
     expect(read(MUSE_SOUL_OUTPUT)).toBe(buildMuseSoul(repoRoot));
   });
 
-  it("the Muse addendum and the ChatGPT paste block carry every hotline number from AGENTS.md", () => {
+  it("the Muse and ChatGPT default guidance carries the hotline numbers listed in AGENTS.md", () => {
+    const expected = defaultHotlineNumbers(agentsMd);
     const derived = [read(".muse/addendum.md"), extractPasteBlock(read("docs/gpt-project-instructions.md"))];
-    for (const number of Object.values(SAFETY_HOTLINES)) {
-      expect(agentsMd).toContain(number);
-      for (const text of derived) expect(text).toContain(number);
-    }
+    expect([...expected]).toEqual(expect.arrayContaining(Object.values(SAFETY_HOTLINES)));
+    for (const text of derived) expect(defaultHotlineNumbers(text)).toEqual(expected);
   });
 
   it(`the ChatGPT paste block fits the ${GPT_PASTE_LIMIT}-character instructions limit`, () => {

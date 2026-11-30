@@ -9,7 +9,7 @@ Meta の Muse はリポジトリを読めず、アプリ内の **SOUL.md** だ�
 
 ## 更新のしかた
 
-1. 人格を変えるときはルートの `SOUL.md`、Muse 固有の振る舞いを変えるときは `addendum.md` を編集する。
+1. 人格を変えるときは [ロールプレイ正本](../.roleplay-datas/roleplay-prompt.md) と [ルートの `SOUL.md`](../SOUL.md) を更新する。Muse 固有の振る舞いを変えるときは `addendum.md` を編集する。
 2. リポジトリルートで `npm run build:muse-soul` を実行して `.muse/SOUL.md` を再生成し、同じコミットに含める（古いままだと `npm test` が落ちます）。
 3. AGENTS.md の安全指針（相談窓口の番号など）を変えたら、`addendum.md` も追随させる（番号の一致は `npm test` で検査）。
 

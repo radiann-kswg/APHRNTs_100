@@ -11,7 +11,7 @@
 | Claude Desktop（Cowork） | 日々の生活管理・CBTセルフケアの主運用 | フォルダを接続すれば直接読み書きできる | [CLAUDE.md](../CLAUDE.md) |
 | claude.ai のプロジェクト | 出先からの会話 | 読めない（貼り付けで渡す） | [CLAUDE.md](../CLAUDE.md) |
 | Claude Code | リポジトリの保守 | ローカルなら読み書きできる | [CLAUDE.md](../CLAUDE.md) |
-| Codex（CLI / IDE / クラウド） | リポジトリの保守 | CLI / IDE は読み書きできる。クラウドには無い | [GPT.md](../GPT.md) |
+| Codex（デスクトップ / CLI / IDE / クラウド） | 生活管理・CBTセルフケアの補助とリポジトリの保守 | 日次記録はローカルのリポジトリで読み書きできる | [GPT.md](../GPT.md) |
 | ChatGPT（プロジェクト / カスタムGPT） | 補助的な会話 | 読めない（貼り付けで渡す） | [docs/gpt-project-instructions.md](./gpt-project-instructions.md) |
 | Meta Muse | スマートフォンでの補助的な会話 | 読めない（貼り付けで渡す） | [.muse/README.md](../.muse/README.md) |
 | Misskey Bot | Misskey 上での常駐 Bot | Bot 自身の SQLite に保存 | [README.md](../README.md#3-自分でbotをホストするセルフホスト) |
@@ -49,11 +49,13 @@ claude
 
 ## GPT
 
-### Codex（CLI / IDE拡張 / クラウド）
+### Codex（デスクトップ / CLI / IDE拡張 / クラウド）
 
-1. リポジトリのルートで Codex を起動する（CLI なら `codex`）。Codex は `AGENTS.md` を自動で読み込み、その指示で [GPT.md](../GPT.md) と `SOUL.md` を読む。
-2. Codex クラウドで使う場合は、環境の初期化コマンドに `npm ci` を設定する。クラウドの作業環境に `logs/` は無いので、記録が必要な作業はローカルで行う。
+1. Codexデスクトップでこのリポジトリのローカルフォルダを開き、新しいチャットを始める。CLI ならリポジトリのルートで `codex` を実行する。Codex は `AGENTS.md` を自動で読み込み、その指示で [GPT.md](../GPT.md) と `SOUL.md` を読む。
+2. 生活管理では、同じフォルダにある `logs/` の日次記録を引き継ぎに使う。Codex クラウドでリポジトリを保守する場合は、環境の初期化コマンドに `npm ci` を設定する。
 3. commit・push・PR 作成は、センパイの承認を得てから行う運用（[AGENTS.mdの開発運用](../AGENTS.md#開発運用gitブランチ運用)）。
+
+ローカルで「チェックインしたい」と伝えると、[日次チェックインのガイド](../.cbt-datas/daily-checkin.md)に沿って会話を進められます。記録を残すときは、内容を確認してから `logs/YYYY-MM-DD.md` に保存します。
 
 ### ChatGPT（プロジェクト / カスタムGPT）
 
@@ -73,6 +75,8 @@ Muse はリポジトリを読めず、アプリ内の SOUL.md だけを人格と
 2. Muse アプリの「ソウル」編集画面で、元の内容を控えてから全文を置き換える。
 
 画面の開き方と更新のしかたは [.muse/README.md](../.muse/README.md) にあります。
+
+構造的なCBTセルフケアを使うときは、[CBTガイド一覧](../.cbt-datas/README.md#使い方全エージェント共通)から該当ガイドの本文をMuseの会話に貼ります。
 
 ---
 
@@ -116,7 +120,7 @@ GCE VM 上での systemd 常駐・`master` マージ後の自動デプロイ・�
 
 | 変えたもの | やり直すこと |
 | --- | --- |
-| `AGENTS.md` の安全指針・相談窓口の番号 | `.muse/addendum.md` と ChatGPT の貼り付け用本文を同じコミットで直し、`npm run build:muse-soul` → `npm test` |
+| `AGENTS.md` の安全指針・相談窓口の番号 | `.muse/addendum.md` と ChatGPT の貼り付け用本文を更新し、`npm run build:muse-soul` → `npm test`。Muse のソウルと ChatGPT の指示を貼り直し、ChatGPT のナレッジの `AGENTS.md` を差し換える |
 | 人格（ロールプレイ正本・`SOUL.md`） | `npm run build:muse-soul` → Muse の「ソウル」を貼り直す。ChatGPT・claude.ai のナレッジの `SOUL.md` を差し換える |
 | `.cbt-datas/` | ChatGPT・claude.ai のナレッジを差し換える |
 | `src/` | `npm test` → `develop` から `master` への PR（マージ後、本番 VM があれば最大5分で自動デプロイ） |
