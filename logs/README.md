@@ -111,6 +111,29 @@ Claude Desktopのライブアーティファクト「Health Sheet」は、「log
 - 「行動活性化」には[.cbt-datas/behavioral-activation.md](../.cbt-datas/behavioral-activation.md)の計画内容と（あれば）実施後の振り返りを記す。
 - 「感謝日記」には[.cbt-datas/gratitude.md](../.cbt-datas/gratitude.md)で挙げた3つの良かったことを記す。
 
+## iPhone ヘルスケア取り込み用 CSV の出力
+
+`npm run export:healthkit` で、`logs/` の記録から iPhone のヘルスケアへ取り込むための CSV（Health CSV Importer の `Start Date,End Date,<型>` 形式）を出力する。既定の出力先は `.cache/exports/healthkit/`（git管理外）。`logs/` は読むだけで書き換えず、外部送信もしない。
+
+```sh
+npm run export:healthkit                       # 全期間
+npm run export:healthkit -- --from 2026-12-21  # その日以降だけ（取り込み済みの境界の翌日を指定）
+npm run export:healthkit -- --from 2026-12-21 --out "<出力先フォルダ>"
+```
+
+- `health-daily_sleep.csv`: 入眠・起床の両方が読み取れた日の睡眠区間（値は `asleep`）。睡眠の正本がスマートウォッチの期間は、時計が欠けた夜の補完にだけ使う（二重登録を避ける）。
+- `health-daily_headache.csv`: 下の「頭痛の記録」の1行がある日だけ。
+- `health-daily_reference-only.csv`: 気分・エネルギー・眠りの質・服薬。ヘルスケア側に対応する取り込み型が無いため**参照用**（取り込まない）。
+- `--out` にクラウド同期フォルダ（iCloud Drive 等）を指定するかどうかは、センパイ本人が決める。エージェントが勝手に指定しないこと。
+
+### 頭痛の記録
+
+頭痛は「頭痛薬は報告なし」のような言及が多く、自由記述からは機械的に判定できない。CSV に載せたい日は「## 体調・気分」に次の1行を書く（程度は `あり`／`軽度`／`中等度`／`重度`。書かなければ出力しない）。
+
+```markdown
+- 頭痛: 軽度
+```
+
 ## 記録のPDF出力
 
 `logs/` の記録は `npm run export:pdf -- --from YYYY-MM-DD --to YYYY-MM-DD` で、期間指定のひとつのPDF（既定の出力先: `.cache/exports/`・git管理外）にまとめて出力できる。通院時に経過を見せる・振り返りを紙で読み返す等の用途を想定。Claude Desktop導入環境ではチャットで「100(モモ)」に頼むだけで生成できる。詳細は [../docs/logs-pdf-export.md](../docs/logs-pdf-export.md) を参照。
